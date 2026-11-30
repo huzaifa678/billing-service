@@ -7,6 +7,7 @@ import com.project.billing.application.invoice.port.out.PaymentPort;
 import com.project.billing.application.invoice.port.out.PaymentResult;
 import com.project.billing.application.invoice.port.out.RateLimiterPort;
 import com.project.billing.application.invoice.port.out.SubscriptionGatewayPort;
+import com.project.billing.application.shared.port.out.IdempotencyStorePort;
 import com.project.billing.application.usage.port.in.RecordUsageChargeCommand;
 import com.project.billing.application.usage.port.in.RecordUsageChargeUseCase;
 import com.project.billing.domain.exception.InvalidSubscriptionStateException;
@@ -52,6 +53,8 @@ class InvoiceCommandServiceTest {
     private RateLimiterPort rateLimiter;
     @Mock
     private RecordUsageChargeUseCase recordUsageChargeUseCase;
+    @Mock
+    private IdempotencyStorePort idempotencyStore;
 
     @InjectMocks
     private InvoiceCommandService service;
@@ -102,7 +105,7 @@ class InvoiceCommandServiceTest {
         when(invoiceRepository.findByIdForUpdate(InvoiceId.of(invoiceId))).thenReturn(Optional.of(invoice));
         when(paymentPort.pay(any(), any())).thenReturn(new PaymentResult("succeeded"));
 
-        String status = service.pay(new PayInvoiceCommand(invoiceId, "pm_123"));
+        String status = service.pay(new PayInvoiceCommand(invoiceId, "pm_123", null));
 
         assertEquals("succeeded", status);
         verify(rateLimiter).checkPayInvoice(InvoiceId.of(invoiceId));
@@ -123,7 +126,7 @@ class InvoiceCommandServiceTest {
         when(paymentPort.pay(any(), any())).thenThrow(new RuntimeException("payment failed"));
 
         assertThrows(PaymentFailedException.class,
-                () -> service.pay(new PayInvoiceCommand(invoiceId, "pm")));
+                () -> service.pay(new PayInvoiceCommand(invoiceId, "pm", null)));
 
         verify(rateLimiter).checkPayInvoice(InvoiceId.of(invoiceId));
         verify(invoiceRepository).save(argThat(saved -> saved.status() == InvoiceStatus.FAILED));

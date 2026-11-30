@@ -54,9 +54,10 @@ public class BillingController {
     @PostMapping("/invoices/{id}/pay")
     public ResponseEntity<String> payInvoice(
             @PathVariable UUID id,
-            @RequestBody PaymentRequest request
+            @RequestBody PaymentRequest request,
+            @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey
     ) {
-        String status = payInvoiceUseCase.pay(new PayInvoiceCommand(id, request.methodId()));
+        String status = payInvoiceUseCase.pay(new PayInvoiceCommand(id, request.methodId(), idempotencyKey));
         return ResponseEntity.ok(status);
     }
 

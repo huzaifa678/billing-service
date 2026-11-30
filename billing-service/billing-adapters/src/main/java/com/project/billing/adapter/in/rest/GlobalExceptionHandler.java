@@ -1,5 +1,6 @@
 package com.project.billing.adapter.in.rest;
 
+import com.project.billing.application.exception.IdempotencyConflictException;
 import com.project.billing.application.exception.SubscriptionServiceUnavailableException;
 import com.project.billing.domain.exception.InvoiceNotFoundException;
 import com.project.billing.domain.exception.PaymentFailedException;
@@ -21,6 +22,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handlePaymentFailed(PaymentFailedException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), ex.getMessage()));
+    }
+
+    @ExceptionHandler(IdempotencyConflictException.class)
+    public ResponseEntity<ErrorResponse> handleIdempotencyConflict(IdempotencyConflictException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), ex.getMessage()));
     }
 
     @ExceptionHandler(SubscriptionServiceUnavailableException.class)
