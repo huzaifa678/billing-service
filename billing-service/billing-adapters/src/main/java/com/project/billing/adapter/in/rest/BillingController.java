@@ -10,6 +10,7 @@ import com.project.billing.application.invoice.port.in.PayInvoiceCommand;
 import com.project.billing.application.invoice.port.in.PayInvoiceUseCase;
 import com.project.billing.application.invoice.port.in.SubscriptionQueries;
 import com.project.billing.domain.invoice.Invoice;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,7 +39,7 @@ public class BillingController {
 
     @PostMapping("/invoices")
     public ResponseEntity<InvoiceResponse> createInvoice(
-            @RequestBody InvoiceRequest request,
+            @Valid @RequestBody InvoiceRequest request,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey
     ) {
         Invoice invoice = createInvoiceUseCase.create(mapper.toCommand(request, idempotencyKey));
@@ -54,7 +55,7 @@ public class BillingController {
     @PostMapping("/invoices/{id}/pay")
     public ResponseEntity<String> payInvoice(
             @PathVariable UUID id,
-            @RequestBody PaymentRequest request,
+            @Valid @RequestBody PaymentRequest request,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey
     ) {
         String status = payInvoiceUseCase.pay(new PayInvoiceCommand(id, request.methodId(), idempotencyKey));
