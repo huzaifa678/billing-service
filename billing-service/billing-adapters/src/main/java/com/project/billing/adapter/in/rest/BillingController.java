@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -64,7 +63,9 @@ public class BillingController {
 
     @GetMapping("/active")
     public ResponseEntity<List<SubscriptionResponse>> getActiveSubscriptions(
-            @RequestParam UUID userId
+            // The caller's identity comes from the gateway-verified header, not a client-supplied
+            // query param, so a user can only list their own active subscriptions.
+            @RequestHeader(GatewayHeaders.USER_ID) UUID userId
     ) {
         List<SubscriptionResponse> subscriptions = subscriptionQueries.activeByUser(userId)
                 .stream()
