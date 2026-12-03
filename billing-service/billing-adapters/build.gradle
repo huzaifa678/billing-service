@@ -50,6 +50,11 @@ dependencies {
     // Stripe
     implementation 'com.stripe:stripe-java:32.2.0'
 
+    // Jackson 2 JSR-310 module for the event-store / snapshot JSON mapper (JacksonConfig).
+    // Spring Boot 4 autoconfigures Jackson 3 and no longer pulls Jackson 2's modules onto the
+    // classpath transitively, so the Jackson 2 time module is declared explicitly here.
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
     testImplementation 'au.com.dius.pact.consumer:junit5:4.7.7'
 }
 
