@@ -4,9 +4,11 @@ import com.project.billing.application.exception.IdempotencyConflictException;
 import com.project.billing.application.exception.SubscriptionServiceUnavailableException;
 import com.project.billing.domain.exception.InvoiceNotFoundException;
 import com.project.billing.domain.exception.PaymentFailedException;
+import com.project.billing.domain.webhook.exception.WebhookEndpointNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -26,6 +28,17 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * A required gateway-injected header (e.g. {@code X-User-Id}) is absent — the request did not
+     * come through the gateway as expected. A client error, not a 500.
+     */
+    @ExceptionHandler(MissingRequestHeaderException.class)
+    public ResponseEntity<ErrorResponse> handleMissingHeader(MissingRequestHeaderException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(),
+                        "missing required header: " + ex.getHeaderName()));
+    }
+
+    /**
      * Domain invariant violations (e.g. {@code Money} currency, invalid status enum) surface as
      * {@link IllegalArgumentException}; they are client errors, so map them to 400 rather than 500.
      */
@@ -37,6 +50,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvoiceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleInvoiceNotFound(InvoiceNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(HttpStatus.NOT_FOUND.value(), ex.getMessage()));
+    }
+
+    @ExceptionHandler(WebhookEndpointNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleWebhookEndpointNotFound(WebhookEndpointNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse(HttpStatus.NOT_FOUND.value(), ex.getMessage()));
     }
