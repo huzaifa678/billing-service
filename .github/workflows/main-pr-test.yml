@@ -1,0 +1,47 @@
+name: billing-service main PR tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-pr-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: billing-service
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: temurin
+          cache: gradle
+
+      - name: Install buf CLI
+        run: |
+          BUF_VERSION=1.68.4
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/buf-$(uname -s)-$(uname -m)" \
+            -o "$HOME/.local/bin/buf"
+          chmod +x "$HOME/.local/bin/buf"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run tests
+        run: ./gradlew test --no-daemon
+        env:
+          STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+          BUF_TOKEN: ${{ secrets.BUF_TOKEN }}
+          ORG_GRADLE_PROJECT_bufAuthHeaderName: Authorization
+          ORG_GRADLE_PROJECT_bufAuthHeaderValue: Bearer ${{ secrets.BUF_TOKEN }}
