@@ -10,6 +10,8 @@ import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
+import java.time.Duration;
+
 /**
  * Base class for Spring Boot integration tests. Owns the shared infrastructure —
  * Kafka, PostgreSQL and Redis Testcontainers wired via {@code @ServiceConnection} —
@@ -23,7 +25,8 @@ public abstract class AbstractIntegrationTest {
     @ServiceConnection
     @Container
     static final KafkaContainer KAFKA =
-            new KafkaContainer(DockerImageName.parse("apache/kafka-native:latest"));
+            new KafkaContainer(DockerImageName.parse("apache/kafka-native:4.3.1"))
+                    .withStartupTimeout(Duration.ofMinutes(3));
 
     @ServiceConnection
     @Container
