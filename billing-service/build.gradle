@@ -77,7 +77,7 @@ subprojects {
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
         constraints {
-            implementation("at.yawk.lz4:lz4-java:1.14.0")
+            implementation("at.yawk.lz4:lz4-java:1.15.0")
             implementation("org.bouncycastle:bcprov-jdk18on:1.87")
             // guava 33.6.0-jre -> 33.7.2-jre: CVE-2026-102554 (DoS via unthrottled memory
             // allocation during deserialization). Not BOM-managed; resolved by conflict
