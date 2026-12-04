@@ -79,6 +79,14 @@ subprojects {
         constraints {
             implementation("at.yawk.lz4:lz4-java:1.14.0")
             implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+            // guava 33.6.0-jre -> 33.7.2-jre: CVE-2026-102554 (DoS via unthrottled memory
+            // allocation during deserialization). Not BOM-managed; resolved by conflict
+            // resolution across grpc and confluent, so a constraint is required to raise it.
+            implementation("com.google.guava:guava:33.7.2-jre")
+            // snappy-java 1.1.10.7 -> 1.1.10.9: CVE-2026-108106 (DoS via unbounded allocation),
+            // CVE-2026-93451 (buffer overflow via malformed input). Pinned transitively by
+            // kafka-clients, not the Boot BOM, so a constraint raises it.
+            implementation("org.xerial.snappy:snappy-java:1.1.10.9")
         }
     }
 
