@@ -48,7 +48,7 @@ dependencies {
     implementation 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j'
 
     // Stripe
-    implementation 'com.stripe:stripe-java:32.2.0'
+    implementation 'com.stripe:stripe-java:34.2.0'
 
     // Jackson 2 JSR-310 module for the event-store / snapshot JSON mapper (JacksonConfig).
     // Spring Boot 4 autoconfigures Jackson 3 and no longer pulls Jackson 2's modules onto the
