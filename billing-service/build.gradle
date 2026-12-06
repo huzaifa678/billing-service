@@ -79,6 +79,8 @@ subprojects {
         constraints {
             implementation("at.yawk.lz4:lz4-java:1.15.0")
             implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+            implementation("org.bouncycastle:bcpkix-jdk18on:1.87")
+            implementation("org.bouncycastle:bcutil-jdk18on:1.87")
             // guava 33.6.0-jre -> 33.7.2-jre: CVE-2026-102554 (DoS via unthrottled memory
             // allocation during deserialization). Not BOM-managed; resolved by conflict
             // resolution across grpc and confluent, so a constraint is required to raise it.
