@@ -51,6 +51,19 @@ subprojects {
     ext['jackson-bom.version'] = '3.1.7'
     // tomcat 11.0.25 -> 11.0.29: CVE-2026-118028 (CRITICAL)
     ext['tomcat.version'] = '11.0.29'
+    // netty 4.2.15 -> 4.2.17.Final: CVE-2026-75595 (CRITICAL, SNI routing bypass via
+    // fragmented TLS ClientHello) + CVE-2026-59901/55831/55833/56745/56819 (HIGH, DoS in
+    // codec-compression/http/http2). 4.2.17 is the first release fixing netty-handler.
+    ext['netty.version'] = '4.2.17.Final'
+    // kafka-clients 4.2.1 -> 4.2.2: CVE-2026-110985 (CRITICAL, auth bypass via missing JWT
+    // signature verification) + CVE-2026-111108/111115 (HIGH, DoS via memory allocation).
+    ext['kafka.version'] = '4.2.2'
+    // postgresql 42.7.11 -> 42.7.12: CVE-2026-54291 (HIGH, SCRAM-SHA-256-PLUS downgrade MITM).
+    ext['postgresql.version'] = '42.7.12'
+    // spring-framework 7.0.8 -> 7.0.9: CVE-2026-47884 (CRITICAL, XsltView RCE in spring-webmvc)
+    // + CVE-2026-47889/47890/59282/59313 (HIGH, SSE stream corruption / SameSite / DoS). Patch
+    // release within the Spring Boot 4.1.x line, so compatible with the pinned Boot version.
+    ext['spring-framework.version'] = '7.0.9'
 
     // spring-cloud-context 5.0.0 -> 5.0.3: CVE-2026-59284 (HIGH)
     dependencyManagement {
