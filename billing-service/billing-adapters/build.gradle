@@ -41,6 +41,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-kafka'
     implementation "org.apache.avro:avro:${avroVersion}"
     implementation "io.confluent:kafka-avro-serializer:${confluentVersion}"
+    implementation 'software.amazon.msk:aws-msk-iam-auth:2.3.2'
 
     // gRPC (subscription client)
     implementation 'org.springframework.grpc:spring-grpc-server-web-spring-boot-starter'
