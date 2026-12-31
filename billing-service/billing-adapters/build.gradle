@@ -29,7 +29,7 @@ dependencies {
     // Redis + rate limiting
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
     implementation "com.bucket4j:bucket4j_jdk17-core:8.24.0"
-    implementation "com.bucket4j:bucket4j_jdk17-lettuce:8.23.0"
+    implementation "com.bucket4j:bucket4j_jdk17-lettuce:8.24.0"
     // ElastiCache in-transit encryption + RBAC uses IAM auth, so the standalone
     // Lettuce client authenticates with a short-lived SigV4 token minted from the
     // pod's EKS Pod Identity credentials (see RedisClientConfig).
